@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="900" y2="950" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06151b"/>
+      <stop offset="0.45" stop-color="#0b4039"/>
+      <stop offset="1" stop-color="#6d183a"/>
+    </linearGradient>
+    <linearGradient id="cardA" x1="250" y1="270" x2="760" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb84f"/>
+      <stop offset="1" stop-color="#c34c2f"/>
+    </linearGradient>
+    <linearGradient id="cardB" x1="270" y1="200" x2="760" y2="710" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#19d0a2"/>
+      <stop offset="1" stop-color="#1282c4"/>
+    </linearGradient>
+    <linearGradient id="cardC" x1="330" y1="180" x2="780" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5a7a"/>
+      <stop offset="1" stop-color="#7b4dff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="32" stdDeviation="28" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="196" cy="180" r="112" fill="#24d2b6" opacity="0.18"/>
+  <circle cx="850" cy="820" r="170" fill="#ffbc4a" opacity="0.16"/>
+
+  <g filter="url(#shadow)">
+    <rect x="236" y="246" width="476" height="532" rx="116" fill="url(#cardC)" transform="rotate(-12 474 512)"/>
+    <rect x="276" y="216" width="476" height="532" rx="116" fill="url(#cardB)" transform="rotate(8 514 482)"/>
+    <rect x="314" y="252" width="476" height="532" rx="116" fill="url(#cardA)" transform="rotate(0 552 518)"/>
+  </g>
+
+  <path d="M342 684c88 64 276 64 420 0" fill="none" stroke="#fff7df" stroke-width="38" stroke-linecap="round" opacity="0.82"/>
+  <path d="M346 610h330" fill="none" stroke="#fff7df" stroke-width="34" stroke-linecap="round" opacity="0.92"/>
+  <path d="M346 536h214" fill="none" stroke="#fff7df" stroke-width="34" stroke-linecap="round" opacity="0.92"/>
+
+  <text x="334" y="470"
+        font-family="Avenir Next, Arial, sans-serif"
+        font-size="208"
+        font-weight="900"
+        fill="#ffffff">5</text>
+
+  <g transform="translate(650 344) rotate(-28)">
+    <rect x="0" y="0" width="128" height="92" rx="30" fill="#07151b" opacity="0.88"/>
+    <path d="M30 22c28-14 54-12 78 6v50c-24-18-50-20-78-6z" fill="#fff7df"/>
+    <path d="M26 22v50" stroke="#ffb84f" stroke-width="10" stroke-linecap="round"/>
+    <path d="M65 18v60" stroke="#0b4039" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>
