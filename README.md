@@ -54,8 +54,6 @@ When the watch app opens, it uses the cached or bundled vocabulary first, then r
 
 When the app opens, it asks for notification permission if needed and schedules a rolling set of 9:00 AM local reminders for the next 14 days. Each reminder includes that day's 5 terms. The schedule is refreshed whenever the app refreshes vocabulary, so newly published words can appear in future reminders without reinstalling the app.
 
-For testing, the app also schedules one same-day reminder about 20 seconds after launch. Opening the app again reschedules that test reminder.
-
 ## Open
 
 Open `DailyWordsWatch.xcodeproj` in Xcode, then run the `DailyWordsWatch` scheme on a watchOS simulator.

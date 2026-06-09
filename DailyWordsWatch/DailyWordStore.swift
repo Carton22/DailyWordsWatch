@@ -119,7 +119,6 @@ enum VocabularySyncState: Equatable {
 private final class DailyWordReminderScheduler {
     private let center = UNUserNotificationCenter.current()
     private let identifierPrefix = "daily-words-reminder-"
-    private let testIdentifier = "daily-words-test-reminder"
     private let calendar = Calendar.current
     private let reminderHour = 9
     private let reminderMinute = 0
@@ -159,8 +158,6 @@ private final class DailyWordReminderScheduler {
 
                 try await center.add(request)
             }
-
-            try await scheduleTodayTestReminderIfNeeded(from: vocabulary)
         } catch {
             return
         }
@@ -192,27 +189,5 @@ private final class DailyWordReminderScheduler {
         }
 
         return date
-    }
-
-    private func scheduleTodayTestReminderIfNeeded(from vocabulary: [VocabWord]) async throws {
-        let words = VocabularyBank.words(from: vocabulary, for: Date())
-        guard !words.isEmpty else { return }
-
-        center.removePendingNotificationRequests(withIdentifiers: [testIdentifier])
-
-        let content = UNMutableNotificationContent()
-        content.title = "Daily 5 words"
-        content.body = words.map(\.term).joined(separator: ", ")
-        content.sound = .default
-        content.categoryIdentifier = "daily-words"
-
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 20, repeats: false)
-        let request = UNNotificationRequest(
-            identifier: testIdentifier,
-            content: content,
-            trigger: trigger
-        )
-
-        try await center.add(request)
     }
 }
